@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import {
@@ -8,6 +8,48 @@ import {
 } from '../data/tributeData';
 
 type FilterTab = 'all' | MemoryCategory;
+
+function GalleryImage({
+  src,
+  alt,
+  objectPosition,
+}: {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+}) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
+
+  return (
+    <>
+      {!loaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#171B23] via-[#1E2430] to-[#12151C]"
+        />
+      )}
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+        className={`h-full w-full object-cover ${objectPosition ?? 'object-top'} transition-all duration-500 group-hover:scale-[1.06] ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </>
+  );
+}
 
 export function MemoriesSection() {
   const [filter, setFilter] = useState<FilterTab>('all');
@@ -105,10 +147,12 @@ export function MemoriesSection() {
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
                 className="card-luxury overflow-hidden rounded-2xl border border-white/15"
               >
-                <div className="aspect-[3/4] overflow-hidden">
+                <div className="aspect-[3/4] overflow-hidden bg-[#171B23]">
                   <img
                     src={currentPair.thenImage}
                     alt={currentPair.thenCaption}
+                    decoding="async"
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
                   />
                 </div>
@@ -125,10 +169,12 @@ export function MemoriesSection() {
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
                 className="card-luxury-gold overflow-hidden rounded-2xl border border-[#E8B954]/35"
               >
-                <div className="aspect-[3/4] overflow-hidden">
+                <div className="aspect-[3/4] overflow-hidden bg-[#171B23]">
                   <img
                     src={currentPair.nowImage}
                     alt={currentPair.nowCaption}
+                    decoding="async"
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
                   />
                 </div>
@@ -215,11 +261,10 @@ export function MemoriesSection() {
                 className="card-luxury group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/12 p-1.5 hover:border-[#E8B954]/55 transition-colors"
               >
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#171B23]">
-                  <img
+                  <GalleryImage
                     src={item.imageUrl}
                     alt={`${item.title} — ${item.eraLabel}`}
-                    loading="lazy"
-                    className={`h-full w-full object-cover ${item.objectPosition ?? 'object-top'} transition-transform duration-500 group-hover:scale-[1.06]`}
+                    objectPosition={item.objectPosition}
                   />
 
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
@@ -275,6 +320,7 @@ export function MemoriesSection() {
                 <img
                   src={activeMemory.imageUrl}
                   alt={activeMemory.title}
+                  decoding="async"
                   className="max-h-[56vh] w-full object-contain md:max-h-[78vh]"
                 />
               </div>

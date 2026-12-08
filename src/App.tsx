@@ -18,9 +18,12 @@ import { PersonalNotesSection } from './components/PersonalNotesSection';
 import { WishesSection } from './components/WishesSection';
 import {
   DEFAULT_BIRTHDAY_LETTER,
+  HERO_CHILDHOOD_PHOTO,
+  HERO_RECENT_PHOTO,
   INITIAL_PERSONAL_WISHES,
   PersonalWish,
   STORAGE_KEYS,
+  THEN_NOW_PAIRS,
 } from './data/tributeData';
 
 function readStoredWishes(): PersonalWish[] {
@@ -60,6 +63,21 @@ export default function App() {
     damping: 26,
     restDelta: 0.001,
   });
+
+  useEffect(() => {
+    const preloadUrls = Array.from(
+      new Set([
+        HERO_CHILDHOOD_PHOTO,
+        HERO_RECENT_PHOTO,
+        ...THEN_NOW_PAIRS.flatMap((pair) => [pair.thenImage, pair.nowImage]),
+      ]),
+    );
+    preloadUrls.forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  }, []);
 
   useEffect(() => {
     try {
@@ -114,7 +132,10 @@ export default function App() {
             className="fixed top-0 right-0 left-0 z-50 h-[2px] origin-left bg-[#E8B954]"
           />
 
-          <Header onCelebrate={triggerCelebration} />
+          <Header
+            onCelebrate={triggerCelebration}
+            onLock={() => setUnlocked(false)}
+          />
 
           <main>
             <HeroSection onCelebrate={triggerCelebration} />

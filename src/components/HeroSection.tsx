@@ -154,6 +154,8 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
                   <img
                     src={HERO_CHILDHOOD_PHOTO}
                     alt="Little Sahil Ali"
+                    decoding="async"
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
                   />
                 </div>
@@ -174,6 +176,8 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
                   <img
                     src={HERO_RECENT_PHOTO}
                     alt="Sahil Ali today"
+                    decoding="async"
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
                   />
                 </div>

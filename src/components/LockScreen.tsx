@@ -71,6 +71,8 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
           <img
             src={LOCK_AVATAR_URL}
             alt="Sahil Ali"
+            decoding="async"
+            fetchPriority="high"
             className="h-full w-full object-cover object-top"
           />
         </div>
