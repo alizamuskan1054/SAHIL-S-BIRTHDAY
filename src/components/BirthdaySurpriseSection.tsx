@@ -146,7 +146,14 @@ export function BirthdaySurpriseSection({
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Left: Real HTML5 Canvas Scratch Card */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#E8B954]/30 bg-[#10131A] p-5 sm:p-6 lg:col-span-5">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45 }}
+            whileHover={{ y: -4 }}
+            className="card-luxury-gold flex flex-col justify-between rounded-2xl border border-[#E8B954]/35 p-5 sm:p-6 lg:col-span-5"
+          >
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs text-[#E8B954]">
@@ -176,9 +183,8 @@ export function BirthdaySurpriseSection({
               </div>
 
               <div className="relative mt-4 h-[220px] w-full overflow-hidden rounded-xl border border-white/15 bg-[#07080B]">
-                {/* Hidden Message Underneath */}
                 <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                  <Sparkles className="h-6 w-6 text-[#E8B954]" aria-hidden="true" />
+                  <Sparkles className="h-6 w-6 text-[#E8B954] animate-float-gentle" aria-hidden="true" />
                   <p className="mt-3 font-display text-xl font-medium text-[#F5F5F4]">
                     You deserve the whole world, Sahil.
                   </p>
@@ -188,7 +194,6 @@ export function BirthdaySurpriseSection({
                   </p>
                 </div>
 
-                {/* Scratch Foil Canvas */}
                 {!revealedScratch && (
                   <canvas
                     ref={canvasRef}
@@ -219,9 +224,9 @@ export function BirthdaySurpriseSection({
                 ? 'Surprise unlocked — wishing you the happiest 30th!'
                 : 'Drag your finger or cursor across the gold foil above.'}
             </p>
-          </div>
+          </motion.div>
 
-          {/* Right: 3 Interactive Mystery Gift Boxes */}
+          {/* Right: 3 Stylish Mystery Gift Boxes */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
             {MYSTERY_GIFTS.map((box, idx) => {
               const isOpen = Boolean(openedBoxes[box.id]);
@@ -230,15 +235,16 @@ export function BirthdaySurpriseSection({
                   key={box.id}
                   type="button"
                   onClick={() => handleOpenBox(box.id)}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.35, delay: idx * 0.06 }}
+                  transition={{ duration: 0.4, delay: idx * 0.07 }}
+                  whileHover={{ y: -6, scale: 1.015 }}
                   whileTap={{ scale: 0.97 }}
-                  className={`flex min-h-[220px] flex-col justify-between rounded-2xl border p-5 text-left transition-all cursor-pointer ${
+                  className={`flex min-h-[220px] flex-col justify-between rounded-2xl border p-5 text-left transition-colors cursor-pointer ${
                     isOpen
-                      ? 'border-[#E8B954]/60 bg-[#151822]'
-                      : 'border-white/10 bg-[#10131A] hover:border-[#E8B954]/40'
+                      ? 'card-luxury-gold border-[#E8B954]/60'
+                      : 'card-luxury border-white/12 hover:border-[#E8B954]/45'
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
@@ -262,7 +268,7 @@ export function BirthdaySurpriseSection({
                         exit={{ opacity: 0 }}
                         className="my-auto py-4 text-center"
                       >
-                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E8B954]/30 bg-[#E8B954]/10 text-[#E8B954]">
+                        <div className="animate-float-gentle mx-auto flex h-13 w-13 items-center justify-center rounded-2xl border border-[#E8B954]/35 bg-[#E8B954]/12 text-[#E8B954] shadow-lg shadow-[#E8B954]/10">
                           <Gift className="h-6 w-6" aria-hidden="true" />
                         </div>
                         <p className="mt-3 font-display text-base font-medium text-[#F5F5F4]">
@@ -272,9 +278,10 @@ export function BirthdaySurpriseSection({
                     ) : (
                       <motion.div
                         key="opened"
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0 }}
+                        transition={{ type: 'spring', stiffness: 320, damping: 22 }}
                         className="mt-3 flex-1"
                       >
                         <h3 className="font-display text-lg font-medium text-[#E8B954]">

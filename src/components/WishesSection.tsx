@@ -7,18 +7,18 @@ interface WishesSectionProps {
 }
 
 const MELODY_NOTES: { freq: number; dur: number }[] = [
-  { freq: 392.0, dur: 0.25 }, // G4
-  { freq: 392.0, dur: 0.25 }, // G4
-  { freq: 440.0, dur: 0.5 },  // A4
-  { freq: 392.0, dur: 0.5 },  // G4
-  { freq: 523.25, dur: 0.5 }, // C5
-  { freq: 493.88, dur: 0.9 }, // B4
-  { freq: 392.0, dur: 0.25 }, // G4
-  { freq: 392.0, dur: 0.25 }, // G4
-  { freq: 440.0, dur: 0.5 },  // A4
-  { freq: 392.0, dur: 0.5 },  // G4
-  { freq: 587.33, dur: 0.5 }, // D5
-  { freq: 523.25, dur: 0.9 }, // C5
+  { freq: 392.0, dur: 0.25 },
+  { freq: 392.0, dur: 0.25 },
+  { freq: 440.0, dur: 0.5 },
+  { freq: 392.0, dur: 0.5 },
+  { freq: 523.25, dur: 0.5 },
+  { freq: 493.88, dur: 0.9 },
+  { freq: 392.0, dur: 0.25 },
+  { freq: 392.0, dur: 0.25 },
+  { freq: 440.0, dur: 0.5 },
+  { freq: 392.0, dur: 0.5 },
+  { freq: 587.33, dur: 0.5 },
+  { freq: 523.25, dur: 0.9 },
 ];
 
 export function WishesSection({ onCelebrate }: WishesSectionProps) {
@@ -39,7 +39,10 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
     }
 
     try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
       const ctx = new AudioCtx();
       audioCtxRef.current = ctx;
       setPlayingTune(true);
@@ -85,11 +88,12 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Interactive 30th Birthday Cake */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45 }}
-            className="flex flex-col items-center justify-between rounded-2xl border border-white/10 bg-[#10131A] p-6 text-center sm:p-8 lg:col-span-6"
+            whileHover={{ y: -4 }}
+            className="card-luxury-gold relative flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#E8B954]/30 p-6 text-center sm:p-8 lg:col-span-6"
           >
             <div>
               <p className="font-mono text-xs font-medium tracking-wide text-[#E8B954]">
@@ -100,10 +104,16 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
               </h2>
             </div>
 
-            <div className="my-6 flex items-center justify-center">
+            <div className="relative my-6 flex items-center justify-center">
+              {candlesLit && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 h-24 w-24 rounded-full bg-[#E8B954]/20 blur-2xl animate-glow-pulse"
+                />
+              )}
               <svg
                 viewBox="0 0 240 205"
-                className="h-44 w-56 sm:h-48 sm:w-60"
+                className="relative h-44 w-56 sm:h-48 sm:w-60"
                 fill="none"
                 aria-label="30th Birthday cake illustration"
               >
@@ -226,9 +236,11 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
                     type="button"
                     onClick={handleBlowCandles}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#E8B954] px-5 py-3 text-sm font-semibold text-[#07080B] hover:bg-[#F3CA6B] active:scale-[0.98] transition-all cursor-pointer"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#E8B954] px-5 py-3 text-sm font-semibold text-[#07080B] hover:bg-[#F3CA6B] transition-colors cursor-pointer"
                   >
                     <Wind className="h-4 w-4" aria-hidden="true" />
                     Blow Out Candles
@@ -277,11 +289,12 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
 
           {/* Final Personal Sign-Off Card */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#10131A] p-6 sm:p-8 lg:col-span-6"
+            whileHover={{ y: -4 }}
+            className="card-luxury flex flex-col justify-between rounded-2xl border border-white/12 p-6 sm:p-8 lg:col-span-6"
           >
             <div>
               <p className="font-mono text-xs text-[#E8B954]">
@@ -314,14 +327,16 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
             </div>
 
             <div className="mt-6">
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={onCelebrate}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E8B954]/40 bg-[#E8B954]/10 px-5 py-3 text-sm font-semibold text-[#E8B954] hover:bg-[#E8B954]/20 transition-colors cursor-pointer"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E8B954]/45 bg-[#E8B954]/12 px-5 py-3 text-sm font-semibold text-[#E8B954] hover:bg-[#E8B954]/20 transition-colors cursor-pointer"
               >
                 <PartyPopper className="h-4 w-4" aria-hidden="true" />
                 Shower Confetti Again
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         </div>

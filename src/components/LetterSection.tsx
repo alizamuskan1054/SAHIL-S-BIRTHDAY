@@ -57,13 +57,14 @@ export function LetterSection({ letter, onSaveLetter }: LetterSectionProps) {
             {!isOpen ? (
               <motion.div
                 key="sealed-envelope"
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                whileHover={{ y: -4 }}
                 transition={{ duration: 0.35 }}
-                className="relative overflow-hidden rounded-3xl border border-[#E8B954]/30 bg-gradient-to-b from-[#151822] to-[#0D1016] p-8 text-center sm:p-12"
+                className="card-luxury-gold relative overflow-hidden rounded-3xl border border-[#E8B954]/35 p-8 text-center sm:p-12"
               >
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#E8B954]/40 bg-[#E8B954]/10 text-[#E8B954]">
+                <div className="animate-float-gentle mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#E8B954]/45 bg-[#E8B954]/12 text-[#E8B954] shadow-lg shadow-[#E8B954]/10">
                   <MailOpen className="h-7 w-7" aria-hidden="true" />
                 </div>
 
@@ -78,22 +79,24 @@ export function LetterSection({ letter, onSaveLetter }: LetterSectionProps) {
                   from my heart.
                 </p>
 
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => setIsOpen(true)}
-                  className="mt-7 inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#E8B954] px-7 py-3 text-sm font-semibold text-[#07080B] hover:bg-[#F3CA6B] active:scale-[0.98] transition-all cursor-pointer"
+                  className="mt-7 inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#E8B954] px-7 py-3 text-sm font-semibold text-[#07080B] hover:bg-[#F3CA6B] transition-colors cursor-pointer"
                 >
                   Open My Letter
-                </button>
+                </motion.button>
               </motion.div>
             ) : (
               <motion.article
                 key="opened-letter"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-3xl border border-[#E8B954]/25 bg-[#10131A] p-6 sm:p-10 md:p-12"
+                className="card-luxury-gold rounded-3xl border border-[#E8B954]/30 p-6 sm:p-10 md:p-12"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
                   <div>
@@ -157,12 +160,15 @@ export function LetterSection({ letter, onSaveLetter }: LetterSectionProps) {
                     </p>
 
                     {letter.paragraphs.map((para, i) => (
-                      <p
+                      <motion.p
                         key={i}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35, delay: i * 0.08 }}
                         className="text-sm leading-relaxed text-zinc-200 sm:text-base sm:leading-8"
                       >
                         {para}
-                      </p>
+                      </motion.p>
                     ))}
 
                     <div className="border-t border-white/10 pt-6">

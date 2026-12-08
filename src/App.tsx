@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { Lock } from 'lucide-react';
 import { BirthdaySurpriseSection } from './components/BirthdaySurpriseSection';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
@@ -53,6 +54,13 @@ export default function App() {
   const [wishes, setWishes] = useState<PersonalWish[]>(readStoredWishes);
   const [letter, setLetter] = useState(readStoredLetter);
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.PERSONAL_WISHES, JSON.stringify(wishes));
@@ -99,6 +107,13 @@ export default function App() {
         <LockScreen onUnlock={handleUnlock} />
       ) : (
         <>
+          {/* Smooth Golden Scroll Progress Line */}
+          <motion.div
+            style={{ scaleX }}
+            aria-hidden="true"
+            className="fixed top-0 right-0 left-0 z-50 h-[2px] origin-left bg-[#E8B954]"
+          />
+
           <Header onCelebrate={triggerCelebration} />
 
           <main>

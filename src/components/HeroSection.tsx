@@ -36,13 +36,19 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
 
   return (
     <section id="top" className="relative overflow-hidden border-b border-white/10">
+      {/* Subtle Ambient Gold Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#E8B954]/10 blur-3xl animate-glow-pulse"
+      />
+
       <div className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 lg:pt-14 lg:pb-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Left Warm Dedication */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-400">
@@ -62,21 +68,25 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
               Every photo, every wish, and every word here is for you.
             </p>
 
-            {/* 30th Birthday Milestone & Live Countdown */}
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#10131A] p-4 sm:p-5">
+            {/* Stylish 30th Birthday Milestone & Live Countdown Card */}
+            <motion.div
+              whileHover={{ y: -3 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              className="card-luxury-gold mt-6 rounded-2xl border border-[#E8B954]/25 p-4 sm:p-5"
+            >
               <p className="font-mono text-[11px] text-zinc-400">
                 {countdown.isToday
                   ? '09 December 2026 · 30th Birthday Milestone'
                   : 'Countdown to 09 December 2026 · Turning 30'}
               </p>
               <div className="mt-3 grid grid-cols-4 gap-2 text-center sm:gap-3">
-                <div className="rounded-xl border border-white/10 bg-[#07080B] py-2.5 px-1">
+                <div className="rounded-xl border border-[#E8B954]/30 bg-[#07080B]/90 py-2.5 px-1">
                   <p className="font-mono text-lg font-semibold text-[#E8B954] tabular-nums sm:text-2xl">
                     30
                   </p>
                   <p className="mt-0.5 text-[11px] text-zinc-400">Years</p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-[#07080B] py-2.5 px-1">
+                <div className="rounded-xl border border-white/10 bg-[#07080B]/90 py-2.5 px-1">
                   <p className="font-mono text-lg font-semibold text-[#F5F5F4] tabular-nums sm:text-2xl">
                     {countdown.isToday ? '09' : String(countdown.hours).padStart(2, '0')}
                   </p>
@@ -84,7 +94,7 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
                     {countdown.isToday ? 'Dec' : 'Hours'}
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-[#07080B] py-2.5 px-1">
+                <div className="rounded-xl border border-white/10 bg-[#07080B]/90 py-2.5 px-1">
                   <p className="font-mono text-lg font-semibold text-[#F5F5F4] tabular-nums sm:text-2xl">
                     {countdown.isToday ? '1997' : String(countdown.minutes).padStart(2, '0')}
                   </p>
@@ -92,7 +102,7 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
                     {countdown.isToday ? 'Born' : 'Mins'}
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-[#07080B] py-2.5 px-1">
+                <div className="rounded-xl border border-white/10 bg-[#07080B]/90 py-2.5 px-1">
                   <p className="font-mono text-lg font-semibold text-[#F5F5F4] tabular-nums sm:text-2xl">
                     {countdown.isToday ? '30th' : String(countdown.seconds).padStart(2, '0')}
                   </p>
@@ -101,43 +111,50 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={onCelebrate}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#E8B954] px-5 py-3 text-sm font-semibold text-[#07080B] hover:bg-[#F3CA6B] active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#E8B954] px-5 py-3 text-sm font-semibold text-[#07080B] hover:bg-[#F3CA6B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <PartyPopper className="h-4 w-4" aria-hidden="true" />
                 Celebrate Sahil
-              </button>
+              </motion.button>
 
-              <a
+              <motion.a
                 href="#letter"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#12151B] px-5 py-3 text-sm font-medium text-[#F5F5F4] hover:border-white/30 transition-colors whitespace-nowrap shrink-0"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#12151B] px-5 py-3 text-sm font-medium text-[#F5F5F4] hover:border-[#E8B954]/50 transition-colors whitespace-nowrap shrink-0"
               >
                 Open Your Letter
                 <ArrowDownRight className="h-4 w-4 text-[#E8B954]" aria-hidden="true" />
-              </a>
+              </motion.a>
             </div>
           </motion.div>
 
-          {/* Right Then & Now Dual Portrait Composition */}
+          {/* Right Then & Now Floating Portrait Cards */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
             <div className="grid grid-cols-2 gap-3 sm:gap-5 items-end">
-              {/* Childhood Frame */}
-              <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#12151B] p-2 sm:p-2.5 shadow-xl">
+              <motion.div
+                whileHover={{ y: -8, rotate: -1.5 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+                className="card-luxury overflow-hidden rounded-2xl border border-white/15 p-2 sm:p-2.5"
+              >
                 <div className="aspect-[3/4] overflow-hidden rounded-xl bg-[#07080B]">
                   <img
                     src={HERO_CHILDHOOD_PHOTO}
                     alt="Little Sahil Ali"
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
                   />
                 </div>
                 <div className="px-1.5 pt-2.5 pb-1">
@@ -146,15 +163,18 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
                     Little Sahil
                   </p>
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Recent Frame */}
-              <div className="overflow-hidden rounded-2xl border border-[#E8B954]/35 bg-[#12151B] p-2 sm:p-2.5 shadow-xl">
+              <motion.div
+                whileHover={{ y: -8, rotate: 1.5 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+                className="card-luxury-gold overflow-hidden rounded-2xl border border-[#E8B954]/40 p-2 sm:p-2.5"
+              >
                 <div className="aspect-[3/4] overflow-hidden rounded-xl bg-[#07080B]">
                   <img
                     src={HERO_RECENT_PHOTO}
                     alt="Sahil Ali today"
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
                   />
                 </div>
                 <div className="px-1.5 pt-2.5 pb-1">
@@ -163,7 +183,7 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
                     Chapter 30
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </motion.div>
         </div>
@@ -176,7 +196,7 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
             <div key={loopIdx} className="flex items-center gap-8 shrink-0">
               <span>09 December 1997</span>
               <span aria-hidden="true" className="text-[#E8B954]">·</span>
-              <span>Happy Birthday Sahil Ali</span>
+              <span>Happy 30th Birthday Sahil Ali</span>
               <span aria-hidden="true" className="text-[#E8B954]">·</span>
               <span>Always Proud of You</span>
               <span aria-hidden="true" className="text-[#E8B954]">·</span>

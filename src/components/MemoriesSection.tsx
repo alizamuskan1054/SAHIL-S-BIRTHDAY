@@ -55,8 +55,14 @@ export function MemoriesSection() {
   return (
     <section id="gallery" className="border-b border-white/10 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Then & Now Spotlight Comparison */}
-        <div className="mb-12 rounded-3xl border border-white/10 bg-[#10131A] p-5 sm:p-8">
+        {/* Stylish Then & Now Spotlight Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45 }}
+          className="card-luxury-gold mb-12 rounded-3xl border border-[#E8B954]/25 p-5 sm:p-8"
+        >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-mono text-xs text-[#E8B954]">Then & Now Spotlight</p>
@@ -67,18 +73,20 @@ export function MemoriesSection() {
 
             <div className="flex items-center gap-2">
               {THEN_NOW_PAIRS.map((pair, idx) => (
-                <button
+                <motion.button
                   key={pair.id}
                   type="button"
+                  whileHover={{ scale: 1.06 }}
+                  whileTap={{ scale: 0.94 }}
                   onClick={() => setPairIdx(idx)}
-                  className={`min-h-[36px] rounded-lg px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
+                  className={`min-h-[38px] rounded-lg px-3.5 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
                     idx === pairIdx
                       ? 'bg-[#E8B954] text-[#07080B] font-semibold'
-                      : 'border border-white/10 bg-[#07080B] text-zinc-400 hover:text-[#F5F5F4]'
+                      : 'border border-white/15 bg-[#07080B] text-zinc-400 hover:text-[#F5F5F4]'
                   }`}
                 >
                   0{idx + 1}
-                </button>
+                </motion.button>
               ))}
             </div>
           </div>
@@ -86,18 +94,22 @@ export function MemoriesSection() {
           <AnimatePresence mode="wait">
             <motion.div
               key={currentPair.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
+              initial={{ opacity: 0, y: 10, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.99 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="mt-6 grid grid-cols-2 gap-3 sm:gap-6"
             >
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#07080B]">
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+                className="card-luxury overflow-hidden rounded-2xl border border-white/15"
+              >
                 <div className="aspect-[3/4] overflow-hidden">
                   <img
                     src={currentPair.thenImage}
                     alt={currentPair.thenCaption}
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
                   />
                 </div>
                 <div className="p-3 sm:p-4">
@@ -106,14 +118,18 @@ export function MemoriesSection() {
                     {currentPair.thenCaption}
                   </p>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="overflow-hidden rounded-2xl border border-[#E8B954]/30 bg-[#07080B]">
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+                className="card-luxury-gold overflow-hidden rounded-2xl border border-[#E8B954]/35"
+              >
                 <div className="aspect-[3/4] overflow-hidden">
                   <img
                     src={currentPair.nowImage}
                     alt={currentPair.nowCaption}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
                   />
                 </div>
                 <div className="p-3 sm:p-4">
@@ -122,10 +138,10 @@ export function MemoriesSection() {
                     {currentPair.nowCaption}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
 
         {/* Full 18-Photo Memory Wall */}
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -184,34 +200,36 @@ export function MemoriesSection() {
               <motion.article
                 key={item.id}
                 layout
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
+                exit={{ opacity: 0, scale: 0.94 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{
-                  duration: 0.35,
+                  duration: 0.38,
                   delay: Math.min(idx * 0.03, 0.18),
                   ease: [0.16, 1, 0.3, 1],
                 }}
+                whileHover={{ y: -6 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setActiveIndex(idx)}
-                className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#10131A] hover:border-[#E8B954]/50 transition-colors"
+                className="card-luxury group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/12 p-1.5 hover:border-[#E8B954]/55 transition-colors"
               >
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#171B23]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#171B23]">
                   <img
                     src={item.imageUrl}
                     alt={`${item.title} — ${item.eraLabel}`}
                     loading="lazy"
-                    className={`h-full w-full object-cover ${item.objectPosition ?? 'object-top'} transition-transform duration-500 group-hover:scale-[1.04]`}
+                    className={`h-full w-full object-cover ${item.objectPosition ?? 'object-top'} transition-transform duration-500 group-hover:scale-[1.06]`}
                   />
 
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
 
-                  <div className="absolute top-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-black/60 text-[#F5F5F4] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                  <div className="absolute top-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/25 bg-black/65 text-[#F5F5F4] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 group-hover:scale-105">
                     <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                   </div>
 
-                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
-                    <p className="text-[11px] font-medium text-[#E8B954]">
+                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5 transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <p className="font-mono text-[10px] font-medium text-[#E8B954]">
                       {item.eraLabel}
                     </p>
                     <h3 className="mt-0.5 font-display text-sm font-medium text-[#F5F5F4] sm:text-base line-clamp-1">
@@ -237,12 +255,12 @@ export function MemoriesSection() {
             onClick={() => setActiveIndex(null)}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.22 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 26 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#10131A] md:grid md:grid-cols-12"
+              className="card-luxury relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 md:grid md:grid-cols-12"
             >
               <button
                 type="button"
