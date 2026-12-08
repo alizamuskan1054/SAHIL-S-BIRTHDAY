@@ -1,0 +1,6 @@
+{
+  "name": "Sahil Ali — Birthday Edition",
+  "description": "A celebratory birthday tribute website for Sahil Ali (born 9 December 1997) — celebrating his journey as a developer, traveler, and food lover.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
