@@ -124,7 +124,7 @@ export function LockScreen({ onUnlock }: LockScreenProps) {
           ) : unlocked ? (
             <p className="inline-flex items-center gap-1.5 text-xs text-emerald-400">
               <Heart className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-              Happy 30th Birthday, Sahil!
+              Happy 29th Birthday, Sahil!
             </p>
           ) : showHint ? (
             <p className="font-mono text-xs text-[#E8B954]">

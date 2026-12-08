@@ -75,7 +75,7 @@ export function LetterSection({ letter, onSaveLetter }: LetterSectionProps) {
                   Tap to Break the Seal & Read
                 </h3>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-zinc-400">
-                  Everything I wanted to say to you on your 30th birthday, written straight
+                  Everything I wanted to say to you on your 29th birthday, written straight
                   from my heart.
                 </p>
 
@@ -101,7 +101,7 @@ export function LetterSection({ letter, onSaveLetter }: LetterSectionProps) {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
                   <div>
                     <p className="font-mono text-xs text-[#E8B954]">
-                      09 December · Chapter 30
+                      09 December · Chapter 29
                     </p>
                     <p className="mt-0.5 text-xs text-zinc-400">
                       Written exclusively for Sahil Ali

@@ -4,7 +4,7 @@ import { Eye, EyeOff, RefreshCw, Sparkles } from 'lucide-react';
 import { PERSONAL_TRAIT_NOTES } from '../data/tributeData';
 
 const SURPRISE_DUAS = [
-  'May Allah grant you peace in your heart, barakah in your rizq, and joy in every step of year 30.',
+  'May Allah grant you peace in your heart, barakah in your rizq, and joy in every step of year 29.',
   'May every bug you face resolve fast, every journey bring you home safely, and every prayer of yours be answered.',
   'May your parents always remain proud and smiling because of you, and may your own smile never fade.',
   'May this year invite you back to Makkah and Madinah with ease, health, and a grateful heart.',

@@ -49,7 +49,7 @@ export function MultipleWishesSection({
               Every Birthday Wish I Hold for You
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-              Six personal wishes and duas for your 30th year—written from one heart, just
+              Six personal wishes and duas for your 29th year—written from one heart, just
               for Sahil.
             </p>
           </div>

@@ -54,21 +54,21 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-400">
               <span className="font-mono text-[#E8B954]">09 · 12 · 1997</span>
               <span aria-hidden="true">·</span>
-              <span>Celebrating Your 30th Birthday</span>
+              <span>Celebrating Your 29th Birthday</span>
             </div>
 
             <h1 className="mt-4 font-display text-[clamp(2.4rem,6vw,4.25rem)] font-semibold leading-[1.05] tracking-tight text-[#F5F5F4] text-balance">
-              Happy 30th Birthday,{' '}
+              Happy 29th Birthday,{' '}
               <span className="italic font-normal text-[#E8B954]">Sahil.</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
               This whole page is a small celebration of who you are—from that sweet little
-              boy in a blue knit cap to the brilliant, big-hearted man stepping into thirty.
+              boy in a blue knit cap to the brilliant, big-hearted man stepping into twenty-nine.
               Every photo, every wish, and every word here is for you.
             </p>
 
-            {/* Stylish 30th Birthday Milestone & Live Countdown Card */}
+            {/* Stylish 29th Birthday Milestone & Live Countdown Card */}
             <motion.div
               whileHover={{ y: -3 }}
               transition={{ type: 'spring', stiffness: 320, damping: 24 }}
@@ -76,13 +76,13 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
             >
               <p className="font-mono text-[11px] text-zinc-400">
                 {countdown.isToday
-                  ? '09 December 2026 · 30th Birthday Milestone'
-                  : 'Countdown to 09 December 2026 · Turning 30'}
+                  ? '09 December 2026 · 29th Birthday Milestone'
+                  : 'Countdown to 09 December 2026 · Turning 29'}
               </p>
               <div className="mt-3 grid grid-cols-4 gap-2 text-center sm:gap-3">
                 <div className="rounded-xl border border-[#E8B954]/30 bg-[#07080B]/90 py-2.5 px-1">
                   <p className="font-mono text-lg font-semibold text-[#E8B954] tabular-nums sm:text-2xl">
-                    30
+                    29
                   </p>
                   <p className="mt-0.5 text-[11px] text-zinc-400">Years</p>
                 </div>
@@ -104,7 +104,7 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
                 </div>
                 <div className="rounded-xl border border-white/10 bg-[#07080B]/90 py-2.5 px-1">
                   <p className="font-mono text-lg font-semibold text-[#F5F5F4] tabular-nums sm:text-2xl">
-                    {countdown.isToday ? '30th' : String(countdown.seconds).padStart(2, '0')}
+                    {countdown.isToday ? '29th' : String(countdown.seconds).padStart(2, '0')}
                   </p>
                   <p className="mt-0.5 text-[11px] text-zinc-400">
                     {countdown.isToday ? 'Chapter' : 'Secs'}
@@ -180,7 +180,7 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
                 <div className="px-1.5 pt-2.5 pb-1">
                   <p className="font-mono text-[10px] text-[#E8B954] sm:text-xs">Now</p>
                   <p className="font-display text-sm text-[#F5F5F4] sm:text-base">
-                    Chapter 30
+                    Chapter 29
                   </p>
                 </div>
               </motion.div>
@@ -196,7 +196,7 @@ export function HeroSection({ onCelebrate }: HeroSectionProps) {
             <div key={loopIdx} className="flex items-center gap-8 shrink-0">
               <span>09 December 1997</span>
               <span aria-hidden="true" className="text-[#E8B954]">·</span>
-              <span>Happy 30th Birthday Sahil Ali</span>
+              <span>Happy 29th Birthday Sahil Ali</span>
               <span aria-hidden="true" className="text-[#E8B954]">·</span>
               <span>Always Proud of You</span>
               <span aria-hidden="true" className="text-[#E8B954]">·</span>

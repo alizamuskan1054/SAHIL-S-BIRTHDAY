@@ -24,7 +24,7 @@ const MYSTERY_GIFTS = [
   {
     id: 'box-3',
     label: 'Box 03',
-    title: 'Chapter 30 Forecast',
+    title: 'Chapter 29 Forecast',
     message:
       'Big career wins, peaceful mornings, unforgettable road trips, the best plates of food, and prayers answered one by one.',
   },
@@ -136,7 +136,7 @@ export function BirthdaySurpriseSection({
             Interactive Birthday Surprise
           </p>
           <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#F5F5F4] sm:text-3xl md:text-4xl text-balance">
-            Scratch, Tap & Unbox Your 30th Surprises
+            Scratch, Tap & Unbox Your 29th Surprises
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-zinc-400">
             Rub the golden card below to uncover a hidden message, and open each mystery
@@ -189,7 +189,7 @@ export function BirthdaySurpriseSection({
                     You deserve the whole world, Sahil.
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-zinc-300 sm:text-sm">
-                    May year 30 bring quiet peace to your heart, big wins in your work,
+                    May year 29 bring quiet peace to your heart, big wins in your work,
                     and smiles you never even saw coming.
                   </p>
                 </div>
@@ -221,7 +221,7 @@ export function BirthdaySurpriseSection({
 
             <p className="mt-4 text-xs text-zinc-400">
               {revealedScratch
-                ? 'Surprise unlocked — wishing you the happiest 30th!'
+                ? 'Surprise unlocked — wishing you the happiest 29th!'
                 : 'Drag your finger or cursor across the gold foil above.'}
             </p>
           </motion.div>

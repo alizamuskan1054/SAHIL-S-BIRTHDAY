@@ -86,7 +86,7 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
     <section id="cake" className="py-14 sm:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-          {/* Interactive 30th Birthday Cake */}
+          {/* Interactive 29th Birthday Cake */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -100,7 +100,7 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
                 Make a Wish
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold text-[#F5F5F4] sm:text-3xl">
-                {candlesLit ? 'Blow Out Your Candles' : 'Happy 30th, Sahil!'}
+                {candlesLit ? 'Blow Out Your Candles' : 'Happy 29th, Sahil!'}
               </h2>
             </div>
 
@@ -115,7 +115,7 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
                 viewBox="0 0 240 205"
                 className="relative h-44 w-56 sm:h-48 sm:w-60"
                 fill="none"
-                aria-label="30th Birthday cake illustration"
+                aria-label="29th Birthday cake illustration"
               >
                 <ellipse cx="120" cy="180" rx="92" ry="11" fill="#1F242E" />
                 <ellipse
@@ -162,7 +162,7 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
                   strokeLinecap="round"
                 />
 
-                {/* 30 text on cake */}
+                {/* 29 text on cake */}
                 <text
                   x="120"
                   y="162"
@@ -172,7 +172,7 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
                   fontWeight="600"
                   fontFamily="monospace"
                 >
-                  30
+                  29
                 </text>
 
                 {[92, 120, 148].map((cx, idx) => (
@@ -301,23 +301,23 @@ export function WishesSection({ onCelebrate }: WishesSectionProps) {
                 09 December 1997 — Always Special
               </p>
               <h3 className="mt-2 font-display text-2xl font-semibold text-[#F5F5F4] sm:text-3xl">
-                To Thirty & Every Year After
+                To Twenty-Nine & Every Year After
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
                 No matter how busy life gets, never forget how deeply appreciated you are.
-                May your 30th year be gentle, joyful, and full of moments worth remembering.
+                May your 29th year be gentle, joyful, and full of moments worth remembering.
               </p>
 
               <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-[#07080B]">
                 <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-[11px] font-mono text-zinc-400">
-                  <span>sahil-30.log</span>
+                  <span>sahil-29.log</span>
                   <span className="text-[#E8B954]">09·12·97</span>
                 </div>
                 <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-zinc-300">
                   <code>
 {`birthdayWish({
   to: "Sahil Ali",
-  age: 30,
+  age: 29,
   prayer: "Peace, health, safe travels & good food",
   from: "Always cheering for you"
 });`}

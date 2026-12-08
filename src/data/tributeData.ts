@@ -54,7 +54,7 @@ export const THEN_NOW_PAIRS: ThenNowPair[] = [
     thenCaption: 'Little Sahil in his winter beanie',
     nowImage:
       '/assets/aistudio/WhatsApp_Image_2026-12-08_at_7.48.00_PM_a3132d07.jpeg',
-    nowCaption: 'Chapter 30 · Sharp & Gracious',
+    nowCaption: 'Chapter 29 · Sharp & Gracious',
   },
   {
     id: 'pair-2',
@@ -250,7 +250,7 @@ export const SAHIL_MEMORIES: MemoryItem[] = [
     eraLabel: 'Promenade',
     category: 'moments',
     caption:
-      'Steady stride into your 30th year—may every step lead somewhere wonderful.',
+      'Steady stride into your 29th year—may every step lead somewhere wonderful.',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_7.47.51_PM_53412a3b.jpeg',
     objectPosition: 'object-top',
   },
@@ -284,7 +284,7 @@ export const PERSONAL_TRAIT_NOTES: PersonalTraitNote[] = [
     frontNote:
       'Whether it is a stadium night, a spontaneous drive, or standing peacefully in Madinah, you soak in every place with gratitude.',
     secretNote:
-      'Secret note: May your 30th year bring safe journeys, new stamps, and another blessed return to the Haramain.',
+      'Secret note: May your 29th year bring safe journeys, new stamps, and another blessed return to the Haramain.',
     codeTag: 'compass: "always_exploring"',
   },
   {
@@ -316,7 +316,7 @@ export const INITIAL_PERSONAL_WISHES: PersonalWish[] = [
     title: 'Wish 01 · Endless Peace & Barakah',
     theme: 'For Your Heart',
     message:
-      'Before anything else, I pray Allah keeps your heart at peace, protects your smile, and fills your 30th year with quiet contentment and countless blessings.',
+      'Before anything else, I pray Allah keeps your heart at peace, protects your smile, and fills your 29th year with quiet contentment and countless blessings.',
     footnote: 'Always in my duas',
   },
   {
@@ -354,7 +354,7 @@ export const INITIAL_PERSONAL_WISHES: PersonalWish[] = [
   {
     id: 'pw-6',
     title: 'Wish 06 · Never Lose That Childlike Spark',
-    theme: 'For 30 & Beyond',
+    theme: 'For 29 & Beyond',
     message:
       'Looking at your childhood photos, I hope the little boy in the knit cap inside you never stops being curious, playful, and genuinely happy on his birthday.',
     footnote: 'Happy 9th December',
@@ -364,16 +364,16 @@ export const INITIAL_PERSONAL_WISHES: PersonalWish[] = [
 export const DEFAULT_BIRTHDAY_LETTER = {
   greeting: 'Dear Sahil,',
   paragraphs: [
-    'Happy 30th Birthday! Putting this little space together for you made me pause and look through your photos—from that adorable little boy in the checkered blue sweater and tiny sandals, to the confident, kind-hearted man standing tall today.',
+    'Happy 29th Birthday! Putting this little space together for you made me pause and look through your photos—from that adorable little boy in the checkered blue sweater and tiny sandals, to the confident, kind-hearted man standing tall today.',
     'What makes you truly special is not just how smart you are as a developer or how cleanly you figure things out when others get stuck—it is how grounded, warm, and genuine you remain through everything. You work hard without boasting, care deeply without making a show of it, and turn simple moments like good food or a late drive into memories worth keeping.',
-    'Looking at your Umrah pictures alongside your childhood snapshots reminds me how beautifully your life has unfolded. My prayer for your 30th year is simple: may Allah keep your path bright, your code flowing, your travels safe, your plate always full of what you love, and your heart surrounded by peace.',
+    'Looking at your Umrah pictures alongside your childhood snapshots reminds me how beautifully your life has unfolded. My prayer for your 29th year is simple: may Allah keep your path bright, your code flowing, your travels safe, your plate always full of what you love, and your heart surrounded by peace.',
     'Thank you for being exactly who you are. No matter how many years pass since 9 December 1997, I will always be cheering the loudest for your happiness.',
   ],
   closing: 'With all my prayers and warmest wishes,',
-  signature: 'Made with love, just for you — Happy 30th Birthday Sahil!',
+  signature: 'Made with love, just for you — Happy 29th Birthday Sahil!',
 };
 
 export const STORAGE_KEYS = {
-  PERSONAL_WISHES: 'sahil_bday_personal_wishes_v4',
-  LETTER: 'sahil_bday_letter_v4',
+  PERSONAL_WISHES: 'sahil_bday_personal_wishes_v5',
+  LETTER: 'sahil_bday_letter_v5',
 };
